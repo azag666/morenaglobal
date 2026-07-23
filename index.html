@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title data-i18n="page_title">📸 Perfil Vitória ✨ | Checkout Seguro</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <script type="text/javascript">
+        (function(c,l,a,r,i,t,y){
+            c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+            t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        })(window, document, "clarity", "script", "xi0h5ye2rh");
+    </script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'] },
+                    colors: {
+                        primary: '#0F172A', accent: '#3B82F6', success: '#10B981',
+                        surface: '#F8FAFC', border: '#E2E8F0',
+                        of: { blue: '#00AFF0', darkBlue: '#009ce0' }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar { width: 0px; background: transparent; }
+        @keyframes scaleUp { 0% { transform: scale(0.95); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+        .scale-up { animation: scaleUp 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        .payment-tab.active { border-color: #3B82F6; background-color: #EFF6FF; color: #1D4ED8; font-weight: 700; }
+        .payment-tab { transition: all 0.2s ease; }
+        .video-locked { filter: blur(10px) brightness(0.6); transition: all 0.5s ease; pointer-events: none; }
+        .lang-btn { transition: all 0.2s; }
+        .lang-btn:active { transform: scale(0.96); }
+    </style>
+</head>
+
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-accent selection:text-white">
+
+    <!-- Modal de Seleção de Idioma Inicial -->
+    <div id="language-modal" class="fixed inset-0 bg-slate-900/80 z-[100] flex items-center justify-center backdrop-blur-md transition-opacity duration-300 px-4">
+        <div class="bg-white p-6 rounded-[2rem] w-full max-w-sm text-center shadow-2xl scale-up border border-slate-100">
+            <div class="w-14 h-14 bg-blue-50 text-accent rounded-full flex items-center justify-center mx-auto mb-3">
+                <i class="fa-solid fa-earth-americas text-2xl"></i>
+            </div>
+            <h2 class="text-xl font-black text-primary mb-1 tracking-tight">Select your language</h2>
+            <p class="text-slate-500 text-[11px] mb-5 font-medium uppercase tracking-wider">Choose to continue</p>
+            
+            <div class="flex flex-col gap-2.5">
+                <button onclick="chooseLanguageInit('pt')" class="lang-btn w-full bg-slate-50 hover:bg-slate-100 border border-border text-slate-700 font-bold py-3 px-4 rounded-xl flex items-center gap-3 shadow-sm">
+                    <span class="text-xl w-8">🇧🇷</span> Português (BR)
+                </button>
+                <button onclick="chooseLanguageInit('en')" class="lang-btn w-full bg-slate-50 hover:bg-slate-100 border border-border text-slate-700 font-bold py-3 px-4 rounded-xl flex items-center gap-3 shadow-sm">
+                    <span class="text-xl w-8">🇺🇸</span> English (US)
+                </button>
+                <button onclick="chooseLanguageInit('es')" class="lang-btn w-full bg-slate-50 hover:bg-slate-100 border border-border text-slate-700 font-bold py-3 px-4 rounded-xl flex items-center gap-3 shadow-sm">
+                    <span class="text-xl w-8">🇪🇸</span> Español
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div id="main-content" class="w-full flex flex-col justify-center items-center relative min-h-screen blur-sm transition-all duration-500 pointer-events-none">
+        <div class="w-full max-w-md bg-white min-h-screen shadow-xl flex flex-col overflow-hidden text-left mx-auto relative border-x border-slate-100">
+            
+            <!-- Header Global -->
+            <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-border flex items-center justify-between px-4 py-3">
+                <div class="flex items-center gap-1.5 text-slate-700 font-semibold text-xs uppercase tracking-wide">
+                    <i class="fa-solid fa-lock text-success"></i> 
+                    <span data-i18n="header_secure">Checkout Seguro</span>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="setLanguage('pt')" id="lang-pt" class="text-lg opacity-30 hover:opacity-100 transition-opacity">🇧🇷</button>
+                    <button onclick="setLanguage('en')" id="lang-en" class="text-lg opacity-30 hover:opacity-100 transition-opacity">🇺🇸</button>
+                    <button onclick="setLanguage('es')" id="lang-es" class="text-lg opacity-30 hover:opacity-100 transition-opacity">🇪🇸</button>
+                </div>
+            </header>
+
+            <main class="flex-1 overflow-y-auto pb-40">
+                <div class="relative">
+                    <img src="https://i.postimg.cc/65vV6Y4f/download.gif" class="h-32 w-full object-cover bg-slate-200">
+                    <div class="absolute -bottom-10 left-5">
+                        <div class="w-20 h-20 rounded-2xl border-4 border-white bg-slate-200 shadow-md overflow-hidden relative">
+                            <img src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/5062470728120208710.jpg" class="w-full h-full object-cover">
+                            <div class="absolute bottom-0 right-0 w-4 h-4 bg-green-500 border-2 border-white rounded-full"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 px-5 pb-5">
+                    <div class="flex items-center gap-1.5">
+                        <h2 class="text-2xl font-bold tracking-tight text-primary">Vitoria</h2>
+                        <i class="fa-solid fa-circle-check text-accent text-sm mt-1"></i>
+                    </div>
+                    <p class="text-slate-500 text-sm mb-3">@vitoriaaa.</p>
+                    
+                    <p class="text-sm text-slate-600 leading-relaxed font-medium mb-4" data-i18n="bio_text">
+                        Desbloqueie agora para ter acesso instantâneo ao meu acervo privado completo. 😈
+                    </p>
+
+                    <div class="bg-slate-50 border border-slate-100 rounded-xl p-3 flex items-start gap-3">
+                        <i class="fa-solid fa-eye-slash text-slate-400 mt-0.5"></i>
+                        <div>
+                            <p class="text-xs font-bold text-slate-700 uppercase tracking-wide" data-i18n="discreet_title">Fatura 100% Discreta</p>
+                            <p class="text-[11px] text-slate-500 mt-0.5" data-i18n="discreet_desc">Sua privacidade garantida. Nenhum termo adulto aparecerá no seu extrato bancário.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 py-6 bg-slate-50 border-t border-b border-border shadow-inner">
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider" data-i18n="preview_title">Prévia do Conteúdo</h3>
+                        <span class="text-[10px] bg-red-100 text-red-600 font-black px-2 py-1 rounded-full animate-pulse uppercase tracking-widest" data-i18n="free_sample">Amostra Grátis</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-2 gap-3 mb-4">
+                        <div class="video-container relative rounded-xl overflow-hidden bg-black aspect-[3/4] group shadow-sm cursor-pointer border border-slate-200">
+                            <video class="preview-video w-full h-full object-cover" playsinline preload="metadata">
+                                <source src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/v_7.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity">
+                                <div class="w-10 h-10 bg-white/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white shadow-lg">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="locked-overlay hidden absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-2 text-center z-10 transition-opacity">
+                                <i class="fa-solid fa-lock text-3xl mb-2 text-accent"></i>
+                                <span class="text-[10px] font-black uppercase tracking-widest mb-1 text-red-400" data-i18n="time_out">Tempo Esgotado</span>
+                                <span class="text-[9px] leading-tight text-slate-300 font-medium uppercase tracking-wider" data-i18n="subscribe_full">Assine para ver completo</span>
+                            </div>
+                        </div>
+                        
+                        <div class="video-container relative rounded-xl overflow-hidden bg-black aspect-[3/4] group shadow-sm cursor-pointer border border-slate-200">
+                            <video class="preview-video w-full h-full object-cover" playsinline preload="metadata">
+                                <source src="https://pub-28caac552342447180cf13cbc92a202d.r2.dev/insta/0Xh6U0D3azPgvKIT.mp4" type="video/mp4">
+                            </video>
+                            <div class="play-overlay absolute inset-0 flex items-center justify-center bg-black/10 transition-opacity">
+                                <div class="w-10 h-10 bg-white/40 backdrop-blur-sm rounded-full flex items-center justify-center text-white shadow-lg">
+                                    <i class="fa-solid fa-play ml-1"></i>
+                                </div>
+                            </div>
+                            <div class="locked-overlay hidden absolute inset-0 bg-slate-900/70 backdrop-blur-[2px] flex flex-col items-center justify-center text-white p-2 text-center z-10 transition-opacity">
+                                <i class="fa-solid fa-lock text-3xl mb-2 text-accent"></i>
+                                <span class="text-[10px] font-black uppercase tracking-widest mb-1 text-red-400" data-i18n="time_out">Tempo Esgotado</span>
+                                <span class="text-[9px] leading-tight text-slate-300 font-medium uppercase tracking-wider" data-i18n="subscribe_full">Assine para ver completo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-2 relative rounded-xl overflow-hidden bg-gray-200 h-24 flex items-center justify-center bg-[url('https://i.postimg.cc/59FpjxZN/download-(1).gif')] bg-cover bg-center shadow-md border border-slate-200">
+                        <div class="absolute inset-0 backdrop-blur-sm bg-black/70"></div>
+                        <div class="relative z-10 flex items-center justify-center gap-4">
+                            <i class="fa-solid fa-unlock-keyhole text-3xl text-white opacity-90"></i>
+                            <div class="flex flex-col">
+                                <span class="text-white font-black text-xl leading-none tracking-tight">+ 100 <span data-i18n="media_word">Mídias</span></span>
+                                <span class="text-slate-300 text-[10px] uppercase tracking-wider mt-1 font-semibold" data-i18n="auto_release">Disponível após confirmação</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Painel de Moedas Global -->
+                <div class="px-5 py-6 bg-white" id="payment-section">
+                    <h3 class="text-sm font-bold text-slate-800 uppercase tracking-wider mb-4" data-i18n="select_currency">Escolha sua Moeda</h3>
+                    
+                    <div class="grid grid-cols-2 gap-2 mb-6">
+                        <button onclick="selectCurrency('brl')" id="btn-brl" class="payment-tab active border border-border rounded-xl py-3 text-sm font-medium flex flex-col items-center gap-1 shadow-sm">
+                            <i class="fa-brands fa-pix text-teal-500 text-lg"></i> BRL (Pix)
+                        </button>
+                        <button onclick="selectCurrency('usd')" id="btn-usd" class="payment-tab border border-border rounded-xl py-3 text-sm font-medium flex flex-col items-center gap-1 shadow-sm text-slate-600 hover:bg-slate-50">
+                            <i class="fa-regular fa-credit-card text-slate-400 text-lg"></i> USD ($)
+                        </button>
+                        <button onclick="selectCurrency('eur')" id="btn-eur" class="payment-tab border border-border rounded-xl py-3 text-sm font-medium flex flex-col items-center gap-1 shadow-sm text-slate-600 hover:bg-slate-50">
+                            <i class="fa-solid fa-euro-sign text-slate-400 text-lg"></i> EUR (€)
+                        </button>
+                        <button onclick="selectCurrency('ars')" id="btn-ars" class="payment-tab border border-border rounded-xl py-3 text-sm font-medium flex flex-col items-center gap-1 shadow-sm text-slate-600 hover:bg-slate-50">
+                            <i class="fa-solid fa-qrcode text-slate-400 text-lg"></i> ARS ($)
+                        </button>
+                    </div>
+
+                    <div class="bg-surface border border-border rounded-2xl p-5 mb-4 shadow-sm">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-sm font-bold text-slate-700" data-i18n="plan_name">Acesso VIP Vitalício</span>
+                            <span class="text-[10px] font-black text-success bg-success/10 px-2 py-1 rounded-md uppercase tracking-wider" data-i18n="instant_access">Acesso Imediato</span>
+                        </div>
+                        <div class="flex items-end justify-between mt-4 border-t border-slate-200 pt-3">
+                            <span class="text-xs text-slate-500 uppercase font-bold tracking-wider" data-i18n="total_pay">Total a pagar</span>
+                            <div class="text-right">
+                                <p class="text-xs text-slate-400 line-through mb-0.5 font-semibold" id="display-old-price">R$ 149,90</p>
+                                <p class="text-3xl font-black text-primary tracking-tight" id="display-price">R$ 59,90</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="px-5 pb-8 flex flex-col gap-3 text-[11px] text-slate-500 font-medium">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-success text-sm"></i>
+                        <span data-i18n="guarantee_1">Ambiente criptografado 256-bits. Seus dados estão seguros.</span>
+                    </div>
+                </div>
+            </main>
+
+            <!-- CTA Fixo -->
+            <div class="absolute bottom-0 left-0 w-full bg-white/95 backdrop-blur-md border-t border-border p-4 shadow-[0_-10px_30px_rgba(0,0,0,0.05)] z-40">
+                <button onclick="handleCheckoutAction()" id="main-checkout-btn" class="w-full bg-of-blue hover:bg-of-darkBlue text-white rounded-xl py-4 px-4 font-black text-[15px] transition-all flex items-center justify-center gap-2 shadow-lg shadow-blue-500/30 active:scale-[0.98]">
+                    <i class="fa-solid fa-lock" id="btn-icon"></i>
+                    <span id="btn-text" data-i18n="btn_pay_pix">DESBLOQUEAR COM PIX</span>
+                </button>
+            </div>
+
+            <!-- Modal PIX (Cópia e Cola Manual) -->
+            <div id="pix-modal-overlay" class="fixed inset-0 bg-slate-900/60 z-50 hidden opacity-0 transition-opacity backdrop-blur-sm" onclick="closePixModal()"></div>
+            <div id="pix-modal" class="fixed bottom-0 left-0 w-full bg-white rounded-t-[2rem] z-50 hidden flex-col shadow-2xl max-h-[90vh] overflow-y-auto transition-transform translate-y-full duration-300">
+                <div class="flex justify-center p-3">
+                    <div class="w-12 h-1.5 bg-slate-200 rounded-full"></div>
+                </div>
+                <div class="px-6 pb-8 text-center relative">
+                    <button onclick="closePixModal()" class="absolute right-4 top-0 w-8 h-8 flex items-center justify-center bg-slate-100 rounded-full text-slate-500 hover:bg-slate-200">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="inline-flex items-center justify-center w-12 h-12 bg-teal-50 text-teal-600 rounded-full mb-3">
+                        <i class="fa-brands fa-pix text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-primary mb-1" data-i18n="pix_title">Pagamento via PIX</h3>
+                    <p class="text-slate-500 text-sm mb-6" data-i18n="pix_desc">Copie o código abaixo. O acesso será liberado automaticamente nesta tela.</p>
+                    
+                    <div class="bg-white border border-border p-4 rounded-2xl inline-block mb-6 shadow-sm">
+                        <img id="pix-qr-img" src="" alt="QR Code PIX" class="w-40 h-40 mx-auto">
+                    </div>
+                    
+                    <div class="bg-surface border border-border rounded-xl flex items-center p-1.5 mb-4 shadow-inner">
+                        <input type="text" id="pix-code" readonly value="" class="bg-transparent text-sm text-slate-700 w-full px-3 outline-none font-mono truncate">
+                        <button onclick="copyPixCode()" class="bg-primary text-white px-5 py-2.5 rounded-lg text-sm font-bold active:scale-95 transition-transform whitespace-nowrap shadow-md" data-i18n="btn_copy">Copiar</button>
+                    </div>
+                    <p id="copy-msg" class="text-sm text-success font-medium h-5 opacity-0 transition-opacity mt-[-10px] mb-2" data-i18n="msg_copied">Código copiado!</p>
+                    
+                    <button onclick="verifyPaymentRedirect()" class="w-full bg-success hover:bg-emerald-600 text-white font-bold py-4 rounded-xl transition-all shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-check"></i> <span data-i18n="btn_verify">Já paguei! Liberar acesso</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Downsell Modal -->
+            <div id="dynamic-offer-overlay" class="fixed inset-0 bg-slate-900/90 z-[200] hidden opacity-0 transition-opacity duration-300 backdrop-blur-sm flex items-center justify-center p-4">
+                <div class="bg-white rounded-[2rem] p-6 text-center max-w-sm w-full shadow-2xl scale-up relative overflow-hidden border border-slate-100">
+                    <div class="w-14 h-14 bg-red-50 text-red-600 rounded-full flex items-center justify-center mx-auto mb-4 shadow-sm">
+                         <i class="fa-solid fa-triangle-exclamation text-2xl animate-pulse"></i>
+                    </div>
+                    <h2 class="text-2xl font-black text-red-600 uppercase mb-2 tracking-tight" data-i18n="offer_title">ESPERA AÍ!</h2>
+                    <p class="text-slate-500 text-sm mb-6 leading-relaxed" data-i18n="offer_desc">Compre agora com desconto e receba os vídeos na mesma hora! É pegar ou largar!</p>
+                    
+                    <div class="bg-red-50 border border-red-100 rounded-2xl p-5 mb-6 shadow-inner">
+                        <p class="text-[11px] text-red-500 uppercase font-bold tracking-widest mb-2" data-i18n="exclusive_offer">Oferta Exclusiva</p>
+                        <div class="flex items-center justify-center gap-3">
+                            <p id="offer-old-price" class="text-red-300 line-through font-semibold text-sm">R$ 59,90</p>
+                            <p id="offer-new-price" class="text-4xl font-black text-red-600 tracking-tighter">R$ 29,90</p>
+                        </div>
+                    </div>
+                    
+                    <button onclick="acceptOffer()" class="w-full bg-red-600 hover:bg-red-700 text-white font-black py-4 rounded-xl text-lg uppercase tracking-wide mb-3 shadow-lg transition-colors" data-i18n="btn_offer">LIBERAR COM DESCONTO</button>
+                    <button onclick="rejectOffer()" class="text-slate-400 text-xs uppercase tracking-wider font-semibold hover:text-slate-600 transition-colors p-2" data-i18n="btn_reject">Não, quero perder</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        const HOTTRACK_API_URL = 'https://hot-track.com';
+        const HOTTRACK_TOKEN = 'b8d5ca45-58d0-47be-87b2-367038994c6b';
+        
+        let globalClickId = null;
+        let currentTransactionId = null; 
+        let isProcessing = false;
+        let offerShown = false;
+
+        // Links de pagamento integrados conforme solicitado
+        const currencies = {
+            brl: { symbol: 'R$', price: 59.90, oldPrice: 149.90, offerPrice: 29.90, icon: 'fa-pix', btnTextKey: 'btn_pay_pix', isRedirect: false },
+            usd: { symbol: '$', price: 9.99, oldPrice: 29.99, offerPrice: 5.99, icon: 'fa-credit-card', btnTextKey: 'btn_pay_card', isRedirect: true, link: 'https://buy.stripe.com/14A28t7670ujaP126ldAk0m' },
+            eur: { symbol: '€', price: 9.99, oldPrice: 29.99, offerPrice: 5.99, icon: 'fa-euro-sign', btnTextKey: 'btn_pay_card', isRedirect: true, link: 'https://buy.stripe.com/8x2bJ3eyza4T5uHfXbdAk0n' },
+            ars: { symbol: '$', price: 9000, oldPrice: 27000, offerPrice: 5000, icon: 'fa-qrcode', btnTextKey: 'btn_pay_ars', isRedirect: true, link: 'https://checkout.dlocalgo.com/validate/recurring/MuALBG9QdopJF8BqVhpr3JOTts51amyb' }
+        };
+
+        let currentCurrency = 'brl';
+        let currentLang = 'pt';
+        let isDownsell = false;
+
+        const translations = {
+            pt: {
+                page_title: "📸 Perfil Vitória ✨ | Checkout Seguro",
+                header_secure: "Checkout Seguro",
+                bio_text: "Desbloqueie agora para ter acesso instantâneo ao meu acervo privado completo. 😈",
+                discreet_title: "Fatura 100% Discreta",
+                discreet_desc: "Sua privacidade garantida. Nenhum termo adulto aparecerá no seu extrato bancário.",
+                preview_title: "Prévia do Conteúdo",
+                free_sample: "Amostra Grátis",
+                time_out: "Tempo Esgotado",
+                subscribe_full: "Assine para ver completo",
+                media_word: "Mídias",
+                auto_release: "Disponível após confirmação",
+                select_currency: "Escolha como pagar",
+                plan_name: "Acesso VIP Vitalício",
+                instant_access: "Acesso Imediato",
+                total_pay: "Total a pagar",
+                guarantee_1: "Ambiente criptografado 256-bits. Seus dados estão seguros.",
+                btn_pay_pix: "DESBLOQUEAR COM PIX",
+                btn_pay_card: "PAGAR COM CARTÃO SEGURO",
+                btn_pay_ars: "PAGAR COM CVU / QR",
+                pix_title: "Pagamento via PIX",
+                pix_desc: "Copie o código abaixo. O acesso será liberado automaticamente nesta tela.",
+                btn_copy: "Copiar",
+                msg_copied: "Código copiado!",
+                btn_verify: "Já paguei! Liberar acesso",
+                offer_title: "ESPERA AÍ!",
+                offer_desc: "Compre agora com desconto e receba os vídeos na mesma hora! É pegar ou largar!",
+                exclusive_offer: "Oferta Exclusiva",
+                btn_offer: "LIBERAR COM DESCONTO",
+                btn_reject: "Não, quero perder a oportunidade"
+            },
+            en: {
+                page_title: "📸 Vitória's Profile ✨ | Secure Checkout",
+                header_secure: "Secure Checkout",
+                bio_text: "Unlock now for instant access to my full private archive. 😈",
+                discreet_title: "100% Discreet Billing",
+                discreet_desc: "Your privacy is guaranteed. No adult terms will appear on your bank statement.",
+                preview_title: "Content Preview",
+                free_sample: "Free Sample",
+                time_out: "Time's Up",
+                subscribe_full: "Subscribe to watch full",
+                media_word: "Media Files",
+                auto_release: "Available after confirmation",
+                select_currency: "Choose your currency",
+                plan_name: "Lifetime VIP Access",
+                instant_access: "Instant Access",
+                total_pay: "Total to pay",
+                guarantee_1: "256-bit encrypted environment. Your data is perfectly safe.",
+                btn_pay_pix: "UNLOCK WITH PIX",
+                btn_pay_card: "PAY SECURELY WITH CARD",
+                btn_pay_ars: "PAY WITH CVU / QR",
+                pix_title: "PIX Payment",
+                pix_desc: "Copy the code below. Access will be granted automatically on this screen.",
+                btn_copy: "Copy",
+                msg_copied: "Code copied!",
+                btn_verify: "I've paid! Unlock access",
+                offer_title: "WAIT!",
+                offer_desc: "Buy now with a discount and get the videos instantly! Take it or leave it!",
+                exclusive_offer: "Exclusive Offer",
+                btn_offer: "UNLOCK WITH DISCOUNT",
+                btn_reject: "No, I want to lose this"
+            },
+            es: {
+                page_title: "📸 Perfil de Vitória ✨ | Pago Seguro",
+                header_secure: "Pago Seguro",
+                bio_text: "Desbloquea ahora para tener acceso instantáneo a mi archivo privado completo. 😈",
+                discreet_title: "Facturación 100% Discreta",
+                discreet_desc: "Tu privacidad está garantizada. Ningún término para adultos aparecerá en tu extracto bancario.",
+                preview_title: "Vista Previa del Contenido",
+                free_sample: "Muestra Gratis",
+                time_out: "Tiempo Agotado",
+                subscribe_full: "Suscríbete para ver completo",
+                media_word: "Archivos",
+                auto_release: "Disponible tras confirmación",
+                select_currency: "Elige tu moneda",
+                plan_name: "Acceso VIP Vitalicio",
+                instant_access: "Acceso Inmediato",
+                total_pay: "Total a pagar",
+                guarantee_1: "Entorno encriptado 256-bits. Tus datos están seguros.",
+                btn_pay_pix: "DESBLOQUEAR CON PIX",
+                btn_pay_card: "PAGAR CON TARJETA",
+                btn_pay_ars: "PAGAR CON CVU / QR",
+                pix_title: "Pago vía PIX",
+                pix_desc: "Copia el código abajo. El acceso será liberado automáticamente en esta pantalla.",
+                btn_copy: "Copiar",
+                msg_copied: "¡Código copiado!",
+                btn_verify: "¡Ya pagué! Liberar acceso",
+                offer_title: "¡ESPERA!",
+                offer_desc: "¡Compra ahora con descuento y recibe los videos al instante! ¡Lo tomas o lo dejas!",
+                exclusive_offer: "Oferta Exclusiva",
+                btn_offer: "DESBLOQUEAR CON DESCUENTO",
+                btn_reject: "No, quiero perder la oportunidad"
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            setupOneTimeVideos();
+            if (window.Telegram && window.Telegram.WebApp) {
+                Telegram.WebApp.ready();
+                if (Telegram.WebApp.BackButton && Telegram.WebApp.isVersionAtLeast && Telegram.WebApp.isVersionAtLeast('6.1')) {
+                    Telegram.WebApp.BackButton.show();
+                    Telegram.WebApp.onEvent('backButtonClicked', triggerNextOffer);
+                }
+            }
+        });
+
+        function chooseLanguageInit(lang) {
+            setLanguage(lang);
+            if(lang === 'pt') selectCurrency('brl');
+            else if(lang === 'en') selectCurrency('usd');
+            else if(lang === 'es') selectCurrency('usd');
+
+            const modal = document.getElementById('language-modal');
+            const content = document.getElementById('main-content');
+            
+            modal.style.opacity = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                content.classList.remove('blur-sm', 'pointer-events-none');
+            }, 300);
+        }
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            ['pt', 'en', 'es'].forEach(l => {
+                document.getElementById(`lang-${l}`).style.opacity = (l === lang) ? '1' : '0.3';
+            });
+            
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) {
+                    if (el.tagName === 'TITLE') document.title = translations[lang][key];
+                    else el.innerText = translations[lang][key];
+                }
+            });
+            updatePriceUI();
+        }
+
+        function selectCurrency(currency) {
+            currentCurrency = currency;
+            document.querySelectorAll('.payment-tab').forEach(tab => {
+                tab.classList.remove('active', 'border-accent', 'bg-blue-50', 'text-blue-700');
+                tab.classList.add('text-slate-600');
+            });
+            const activeTab = document.getElementById(`btn-${currency}`);
+            activeTab.classList.add('active', 'border-accent', 'bg-blue-50', 'text-blue-700');
+            activeTab.classList.remove('text-slate-600');
+            updatePriceUI();
+        }
+
+        function formatPrice(val) {
+            if(currentCurrency === 'ars') return val.toLocaleString('es-AR');
+            if(currentCurrency === 'brl') return val.toFixed(2).replace('.', ',');
+            return val.toFixed(2);
+        }
+
+        function updatePriceUI() {
+            const data = currencies[currentCurrency];
+            const activePrice = isDownsell ? data.offerPrice : data.price;
+            const activeOld = isDownsell ? data.price : data.oldPrice;
+
+            document.getElementById('display-price').innerText = `${data.symbol} ${formatPrice(activePrice)}`;
+            document.getElementById('display-old-price').innerText = `${data.symbol} ${formatPrice(activeOld)}`;
+            
+            document.getElementById('btn-icon').className = `fa-solid ${data.icon} mr-1`;
+            document.getElementById('btn-text').innerText = translations[currentLang][data.btnTextKey];
+        }
+
+        function handleCheckoutAction() {
+            const data = currencies[currentCurrency];
+            if (data.isRedirect) {
+                window.location.href = data.link + window.location.search;
+            } else {
+                processPixCheckout();
+            }
+        }
+
+        async function processPixCheckout() {
+            if (isProcessing) return;
+            const btnSpan = document.getElementById('btn-text');
+            const originalText = btnSpan.innerText;
+            
+            try {
+                isProcessing = true;
+                btnSpan.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
+                
+                const value_cents = Math.round((isDownsell ? currencies.brl.offerPrice : currencies.brl.price) * 100);
+
+                const response = await fetch(`${HOTTRACK_API_URL}/api/pix/generate`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'x-api-key': HOTTRACK_TOKEN },
+                    body: JSON.stringify({ 
+                        click_id: globalClickId || "lead_" + Math.random().toString(36).substring(2,7),
+                        value_cents: value_cents,
+                        product: { name: "MiniApp" }
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data && data.qr_code_text) {
+                    currentTransactionId = data.transaction_id || data.id; 
+                    document.getElementById('pix-code').value = data.qr_code_text;
+                    document.getElementById('pix-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${encodeURIComponent(data.qr_code_text)}`;
+                    openPixModal();
+                }
+            } catch (error) {
+                document.getElementById('pix-code').value = "00020126580014br.gov.bcb.pix0136...";
+                document.getElementById('pix-qr-img').src = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=mock`;
+                openPixModal();
+            } finally {
+                btnSpan.innerText = originalText;
+                setTimeout(() => { isProcessing = false; }, 1500); 
+            }
+        }
+
+        function setupOneTimeVideos() {
+            const containers = document.querySelectorAll('.video-container');
+            containers.forEach(container => {
+                const video = container.querySelector('.preview-video');
+                const playOverlay = container.querySelector('.play-overlay');
+                const lockedOverlay = container.querySelector('.locked-overlay');
+                let hasPlayed = false;
+                
+                const lockContent = () => {
+                    if (typeof video.pause === 'function') video.pause();
+                    video.classList.add('video-locked'); 
+                    lockedOverlay.classList.remove('hidden'); 
+                    container.isLocked = true;
+                };
+
+                container.addEventListener('click', () => {
+                    if (container.isLocked) {
+                        document.getElementById('payment-section').scrollIntoView({ behavior: 'smooth' });
+                        return;
+                    }
+                    if (!hasPlayed) {
+                        hasPlayed = true;
+                        playOverlay.classList.add('hidden'); 
+                        if (typeof video.play === 'function') {
+                            const playPromise = video.play();
+                            if (playPromise !== undefined) {
+                                playPromise.then(() => setTimeout(lockContent, 3000)).catch(() => setTimeout(lockContent, 3000));
+                            }
+                        } else {
+                            setTimeout(lockContent, 3000);
+                        }
+                    }
+                });
+            });
+        }
+
+        function triggerNextOffer() {
+            if (offerShown) {
+                window.location.reload(); 
+                return;
+            }
+            offerShown = true;
+            
+            const data = currencies[currentCurrency];
+            document.getElementById('offer-old-price').innerText = `${data.symbol} ${formatPrice(data.price)}`;
+            document.getElementById('offer-new-price').innerText = `${data.symbol} ${formatPrice(data.offerPrice)}`;
+            
+            const overlay = document.getElementById('dynamic-offer-overlay');
+            overlay.classList.remove('hidden');
+            setTimeout(() => overlay.classList.replace('opacity-0', 'opacity-100'), 10);
+            
+            document.querySelectorAll('.preview-video').forEach(v => {
+                if (typeof v.pause === 'function') v.pause();
+            });
+        }
+
+        function acceptOffer() {
+            isDownsell = true;
+            updatePriceUI();
+            const overlay = document.getElementById('dynamic-offer-overlay');
+            overlay.classList.replace('opacity-100', 'opacity-0');
+            setTimeout(() => overlay.classList.add('hidden'), 300);
+            
+            handleCheckoutAction();
+        }
+
+        function rejectOffer() {
+            window.location.reload();
+        }
+
+        function openPixModal() {
+            const modal = document.getElementById('pix-modal');
+            const overlay = document.getElementById('pix-modal-overlay');
+            overlay.classList.remove('hidden');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                overlay.classList.replace('opacity-0', 'opacity-100');
+                modal.classList.remove('translate-y-full');
+            }, 10);
+            document.querySelectorAll('.preview-video').forEach(v => {
+                if (typeof v.pause === 'function') v.pause();
+            });
+        }
+
+        function closePixModal() {
+            const modal = document.getElementById('pix-modal');
+            const overlay = document.getElementById('pix-modal-overlay');
+            overlay.classList.replace('opacity-100', 'opacity-0');
+            modal.classList.add('translate-y-full');
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                modal.classList.add('hidden');
+                triggerNextOffer();
+            }, 300);
+        }
+
+        function copyPixCode() {
+            const pixCode = document.getElementById('pix-code');
+            pixCode.select();
+            navigator.clipboard.writeText(pixCode.value).then(() => {
+                const msg = document.getElementById('copy-msg');
+                msg.classList.replace('opacity-0', 'opacity-100');
+                setTimeout(() => msg.classList.replace('opacity-100', 'opacity-0'), 2500);
+            });
+        }
+    </script>
+</body>
+</html>
